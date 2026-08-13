@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Feliz 6 meses 💛</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="gameContainer">
+    <!-- Canvas donde se dibuja todo el juego -->
+    <canvas id="gameCanvas" width="320" height="700"></canvas>
+
+    <!-- HUD con el contador de monedas -->
+    <div id="hud">Monedas: <span id="coinCount">0</span>/6</div>
+
+    <!-- Mensaje final, oculto hasta terminar el juego -->
+    <div id="endMessage" class="hidden">
+      <p id="endText"></p>
+      <span class="icon" id="endIcon">💛</span>
+    </div>
+
+    <!-- Botón táctil para saltar (celulares) -->
+    <button id="jumpButton">SALTAR</button>
+  </div>
+
+  <p class="hint">Presioná la barra espaciadora o el botón para saltar</p>
+
+  <script src="script.js"></script>
+</body>
+</html>
