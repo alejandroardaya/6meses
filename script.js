@@ -64,19 +64,25 @@
   // Obstáculos: bloques bajos que se esquivan saltando por arriba
   const lowObstacles = OBSTACLE_XS.map(x => ({ x: x, w: 14, h: 20 }));
 
-  // Monedas: una por cada obstáculo, ubicada un poco después de él
-  // y a una altura que SOLO se puede alcanzar saltando (no caminando).
+  // Monedas: cada una ubicada en el punto medio entre dos obstáculos
+  // consecutivos, y a una altura que SOLO se puede alcanzar saltando
+  // (no caminando).
   const COIN_HEIGHT_ABOVE_GROUND = 75; // más alto que el jugador parado (34px)
-  const coins = OBSTACLE_XS.map(x => ({
-    x: x + 55,
+
+  // Corazón (meta final), ubicado después del último obstáculo
+  const heart = { x: OBSTACLE_XS[OBSTACLE_XS.length - 1] + 300, y: GROUND_Y - 50, size: 40 };
+
+  // Puntos de referencia para calcular los puntos medios: cada obstáculo,
+  // seguido por el corazón al final (así la 6ª moneda queda entre el
+  // último obstáculo y el corazón).
+  const referencePoints = [...OBSTACLE_XS, heart.x];
+
+  const coins = OBSTACLE_XS.map((x, i) => ({
+    x: (referencePoints[i] + referencePoints[i + 1]) / 2,
     y: GROUND_Y - COIN_HEIGHT_ABOVE_GROUND,
     r: 10,
     taken: false
   }));
-
-  // Corazón (meta final), ubicado después de la última moneda
-  const lastCoinX = coins[coins.length - 1].x;
-  const heart = { x: lastCoinX + 250, y: GROUND_Y - 50, size: 40 };
 
   // Largo total del mundo (un poco después del corazón)
   const WORLD_LENGTH = heart.x + 150;
