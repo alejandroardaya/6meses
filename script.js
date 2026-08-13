@@ -237,7 +237,7 @@
 
     if (coinsCollected === coins.length) {
       endText.textContent = 'Feliz 6 meses mi amor, te amo muchísimo';
-      document.getElementById('endIcon').textContent = '💛';
+      document.getElementById('endIcon').textContent = '❤️';
     } else {
       endText.textContent = 'Inténtalo de nuevo';
       document.getElementById('endIcon').textContent = '🔁';
